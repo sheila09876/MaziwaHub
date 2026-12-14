@@ -1,5 +1,9 @@
 # MaziwaHub – Dairy Cooperative Management System
 
+**Live link:** https://maziwahub-wha0.onrender.com
+
+**Health check:** https://maziwahub-wha0.onrender.com/health
+
 ## Project Description
 MaziwaHub is a web-based dairy cooperative management system developed for Elgon Valley Dairy Cooperative. It uses Node.js, Express.js and MySQL to support milk delivery recording and certificate uploads.
 
@@ -16,8 +20,8 @@ MaziwaHub is a web-based dairy cooperative management system developed for Elgon
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/MitchelleMatrix/maziawahub-bit3120.git
-cd maziawahub-bit3120
+git clone https://github.com/sheila09876/MaziwaHub.git
+cd MaziwaHub
 ```
 
 ### 2. Install dependencies
@@ -47,14 +51,17 @@ Place the Aiven CA certificate at:
 certificates/ca.pem
 ```
 
-### 5. Start the application
+### 5. Create the database tables
+Create the `farmers`, `centres` and `deliveries` tables in your MySQL database before starting the server.
+
+### 6. Start the application
 ```bash
 npm start
 ```
 
-The server runs on port 3000 by default.
+The server runs on port 3000 by default. On a hosting service, it uses the port given in the `PORT` environment variable.
 
-### 6. Health Check
+### 7. Health Check
 Visit:
 
 ```text
@@ -71,21 +78,37 @@ Expected response:
 
 ## Testing
 
-Run automated tests using:
+Run the automated tests (Jest and Supertest) with:
 
 ```bash
 npm test
 ```
 
+The tests cover `POST /api/deliveries`: a correct delivery (201), a missing litres value (400), a request without a token (401), and a farmer that does not exist (404).
+
 ## Certificate Uploads
 
-The system supports PDF, JPG and PNG certificate uploads, with a maximum file size of 2 MB. Uploaded files are stored in the `uploads` directory.
+The system supports PDF, JPG and PNG certificate uploads, with a maximum file size of 2 MB. Every saved file is given a new random name. Uploaded files are stored in the `uploads` directory.
+
+## Deployment
+
+MaziwaHub is deployed on Render and uses a hosted Aiven MySQL database. The secret values (database details and `JWT_SECRET`) are set as environment variables in the Render dashboard. They are not stored in GitHub.
 
 ## Security
 - Environment variables are used to protect sensitive configuration.
 - JWT is used for authentication.
 - Database queries use parameterized placeholders where implemented.
-- `.env` and `node_modules` are excluded from Git using `.gitignore`.
+- `.env`, `node_modules` and `uploads` are excluded from Git using `.gitignore`.
+
+## Group Members and Tasks
+| Member | Task |
+|--------|------|
+| (mitchel) | Task 1: Server and Routes |
+| (salneta) | Task 2: Database |
+| (nicole) | Task 3: REST API and Farmer Portal |
+| (jeff) | Task 4: Login and Access Control |
+| Sheila | Task 5: Testing, Uploads and Deployment |
 
 ## Repository
-https://github.com/MitchelleMatrix/maziawahub-bit3120
+- Individual repository: https://github.com/sheila09876/MaziwaHub
+- Group repository: https://github.com/MitchelleMatrix/maziawahub-bit3120
